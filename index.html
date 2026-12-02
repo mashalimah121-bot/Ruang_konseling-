@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#245b78"><title>Sahabat BK</title>
+<style>
+:root{--blue:#245b78;--pale:#eaf4f8;--ink:#183447;--muted:#627887;--line:#dce7ed}
+*{box-sizing:border-box}body{margin:0;background:#f5f8fa;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#245b78,#398b91);color:white;padding:28px 18px 34px}
+.wrap{max-width:850px;margin:auto;padding:0 16px}header h1{margin:0;font-size:28px}header p{margin:8px 0 0;max-width:620px;color:#eaf6f8}
+main{margin:-18px auto 40px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #1a40500b}
+h2{font-size:19px;margin:0 0 12px}.small{font-size:13px;color:var(--muted)}
+textarea{width:100%;min-height:140px;resize:vertical;border:1px solid #cbd9e1;border-radius:12px;padding:13px;font:inherit}
+button{border:0;border-radius:12px;background:var(--blue);color:white;padding:12px 18px;font:600 15px system-ui;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chip{background:var(--pale);border:1px solid var(--line);padding:13px;border-radius:12px}
+#answer{white-space:pre-wrap;background:#f4f8fa;border-radius:12px;padding:15px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:520px){.chips{grid-template-columns:1fr}header h1{font-size:25px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>🌿 Sahabat BK</h1><p>Tempat bercerita, memahami keadaan, dan menemukan langkah awal yang bisa dilakukan.</p></div></header>
+<main class="wrap">
+<section class="card">
+<h2>Ada yang ingin kamu ceritakan?</h2>
+<p class="small">Ceritakan dengan bahasamu sendiri. Jangan tuliskan nama lengkap, alamat, nomor telepon, kata sandi, atau informasi pribadi.</p>
+<textarea id="story" placeholder="Contoh: Saya sulit fokus belajar dan merasa tertinggal dari teman-teman..."></textarea>
+<div class="row"><button id="send">Bantu saya mencari langkah</button><span class="small" id="status">Demo awal — AI belum dihubungkan.</span></div>
+<div id="result" hidden><h2 style="margin-top:18px">Tanggapan Sahabat BK</h2><div id="answer"></div></div>
+</section>
+<section class="card"><h2>Layanan bimbingan dan konseling</h2><div class="chips">
+<div class="chip">📚 <b>Belajar</b><div class="small">Motivasi, kebiasaan belajar, kesulitan akademik.</div></div>
+<div class="chip">💚 <b>Pribadi</b><div class="small">Mengenal diri, emosi, dan rasa percaya diri.</div></div>
+<div class="chip">🤝 <b>Sosial</b><div class="small">Pertemanan, keluarga, komunikasi, perundungan.</div></div>
+<div class="chip">🧭 <b>Karier</b><div class="small">Minat, pilihan studi, dan rencana masa depan.</div></div>
+</div></section>
+<section class="card"><h2>Privasi dan batas layanan</h2><p class="small">Sahabat BK memberikan informasi dan saran awal, bukan diagnosis atau pengganti konselor, psikolog, dokter, maupun layanan darurat. Untuk masalah yang berat atau berulang, bicaralah dengan orang dewasa tepercaya atau konselor profesional. Jika kamu merasa tidak aman atau berada dalam bahaya sekarang, segera cari bantuan orang dewasa tepercaya dan layanan darurat setempat.</p></section>
+</main><footer>Sahabat BK · Prototipe pengembangan</footer>
+<script>
+const story=document.getElementById('story'), send=document.getElementById('send');
+send.addEventListener('click',()=>{
+ const s=story.value.trim(); if(!s)return;
+ const t=s.toLowerCase(); let topic='pribadi', tips=[];
+ if(/belajar|tugas|nilai|ujian|sekolah|kuliah|fokus/.test(t)){topic='belajar';tips=['Pilih satu tugas kecil yang paling mungkin diselesaikan lebih dahulu.','Coba belajar dalam sesi singkat dengan jeda teratur.','Catat bagian yang belum dipahami, lalu tanyakan kepada guru atau dosen.'];}
+ else if(/teman|sahabat|keluarga|orang tua|dibully|bully|perundungan/.test(t)){topic='sosial';tips=['Pikirkan orang yang kamu percaya untuk diajak bicara.','Sampaikan perasaan dan kebutuhanmu dengan kalimat yang tenang dan jelas.','Jika ada perundungan atau ancaman, simpan bukti yang aman dan laporkan kepada orang dewasa tepercaya.'];}
+ else if(/jurusan|kerja|karier|masa depan|profesi/.test(t)){topic='karier';tips=['Tuliskan tiga hal yang kamu minati atau sukai.','Cari tahu kemampuan yang dibutuhkan pada pilihan tersebut.','Diskusikan pilihanmu dengan guru BK, wali, atau orang yang memahami bidang itu.'];}
+ else {tips=['Coba beri nama pada hal yang paling mengganggu pikiranmu saat ini.','Pisahkan hal yang bisa kamu kendalikan dari hal yang belum bisa kamu ubah.','Pilih satu langkah kecil yang aman dan realistis untuk hari ini.'];}
+ let response='Terima kasih sudah bercerita. Dari ceritamu, topik yang mungkin berkaitan adalah '+topic+'.\\n\\nBeberapa langkah awal yang bisa dicoba:\\n• '+tips.join('\\n• ')+'\\n\\nKamu tidak harus menyelesaikan semuanya sekaligus. Jika masalah ini terasa berat, berlangsung lama, atau mengganggu kegiatan sehari-hari, mintalah bantuan konselor atau orang dewasa tepercaya.\\n\\nCatatan: ini adalah contoh respons otomatis berbasis kata kunci, belum menggunakan AI yang memahami konteks secara mendalam.';
+ document.getElementById('answer').textContent=response;
+ document.getElementById('result').hidden=false;
+});
+</script></body></html>
